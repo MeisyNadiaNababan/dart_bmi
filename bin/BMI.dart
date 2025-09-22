@@ -12,3 +12,24 @@ void main() {
     print("Input tidak valid! Berat dan tinggi harus lebih dari 0.");
     return;
   }
+    double tinggiM = tinggiCm / 100;
+
+  double bmi = berat / (tinggiM * tinggiM);
+
+  print('\nBerat: ${berat.toStringAsFixed(1)} kg');
+  print('Tinggi: ${tinggiCm.toStringAsFixed(1)} cm'); // tetap cm
+  print('BMI: ${bmi.toStringAsFixed(2)}');
+
+  // Kategorisasi BMI sesuai standar WHO
+  String kategori;
+  if (bmi < 18.5) {
+    kategori = 'Kurus';
+  } else if (bmi < 25) {
+    kategori = 'Normal';
+  } else if (bmi < 30) {
+    kategori = 'Kelebihan berat badan (Overweight)';
+  } else {
+    kategori = 'Obesitas';
+  }
+
+  print('Kategori: $kategori');
