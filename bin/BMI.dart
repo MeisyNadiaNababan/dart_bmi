@@ -33,3 +33,26 @@ void main() {
   }
 
   print('Kategori: $kategori');
+
+    // Inisialisasi list untuk riwayat
+  List<Map<String, dynamic>> history = [];
+
+  // Simpan hasil perhitungan ke riwayat
+  history.add({
+    'berat': berat,
+    'tinggi': tinggiCm,
+    'bmi': bmi,
+    'kategori': kategori,
+  });
+
+  // Tampilkan riwayat
+  print('\nRiwayat Perhitungan:');
+  for (var i = 0; i < history.length; i++) {
+    var entry = history[i];
+    print('Perhitungan ${i + 1}:');
+    print('  Berat: ${entry['berat'].toStringAsFixed(1)} kg');
+    print('  Tinggi: ${entry['tinggi'].toStringAsFixed(1)} cm');
+    print('  BMI: ${entry['bmi'].toStringAsFixed(2)}');
+    print('  Kategori: ${entry['kategori']}');
+  }
+}
